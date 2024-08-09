@@ -10,7 +10,7 @@ Note that templates will only be provided for Intermediate and Advanced programs
 - Sketchybar (`sketchybar --reload`)
 
 ### Intermediate Programs
-- Obsidian
+- [[Obsidian]]
 
 ### Advanced Programs
 - Firefox
