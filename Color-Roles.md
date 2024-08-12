@@ -20,4 +20,5 @@ When you make changes to it, be sure to adhere to the same formatting.
 Because PaletteSnap's output palette consists of colors like `green` and `yellow`, you can virtually use any pre-assigned color role standard or syntax highlighting guide. No more guessing what `color13` does anymore. You know that error messages should use `red` and warnings should be `yellow`. Some examples of palettes with clear standards are listed below:
 - [Everforest](https://github.com/sainnhe/everforest/blob/master/palette.md)
 - [Dracula](https://spec.draculatheme.com/)
+
 If you find more, please share them!
