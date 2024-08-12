@@ -37,3 +37,5 @@ For the `--mix` option, PaletteSnap mixes the chosen colors with a certain perce
 - `--hueFactor` states what factor of the original accent's hue the chosen color's hue be.
 - `--chromaThreshold` is the threshold for the chroma. Unlike the thresholds for mixing and hue, it is **not** based on distance. But rather, it is based on the ratio between the original accent's chroma and the chosen color's chroma.
 - `--chromaFactor` states what factor of the original accent's chroma the chosen color's chroma should be.
+
+With these settings, you should be able to get the palette you want! Readable, usable, and based on your image. If you keep running into *manual optimization* or struggle to get a good palette, I highly recommend you take a look at [[How To Create Good Palettes]].
