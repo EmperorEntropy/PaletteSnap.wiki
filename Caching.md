@@ -1,6 +1,6 @@
 Unlike most color palette generators, PaletteSnap's caching is done manually instead of automatically. The reason behind this design choice was to reduce clutter and allow users to experiment with options before deciding on a palette for their images. 
 
-All cached palettes are found in the palsnap's cache folder (located at the `XDG_CACHE_HOME` env). Note that in this folder, there is a file called `palette.toml`. **Do not remove or modify it.** As a consequence of this, none of your cached palettes can have the name "palette."
+All cached palettes are found in the palsnap's cache folder (located at the `XDG_CACHE_HOME/palsnap`). Note that in this folder, there is a file called `palette.toml`. **Do not remove or modify it.** As a consequence of this, none of your cached palettes can have the name "palette."
 
 Below are all the caching commands:
 ```
