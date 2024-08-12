@@ -1,4 +1,4 @@
-PaletteSnap creates two folders: the config folder and the cache folder. The config folder is determined by the `XDG_CONFIG_HOME` env. For a macOS, this folder should be `~/.config/palsnap/`. In this config folder, there are two things:
+PaletteSnap creates two folders: the config folder and the cache folder. The config folder is determined by the `XDG_CONFIG_HOME` env, and it is `XDG_CONFIG_HOME/palsnap`. For a macOS, this folder should be `~/.config/palsnap/`. In this config folder, there are two things:
 - `templating.toml` to define your templates.
 - `templates` folder to place you templates.
 
