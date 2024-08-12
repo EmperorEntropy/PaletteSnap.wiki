@@ -19,3 +19,4 @@ palsnap cache rename <oldName> <newName>
 - `clear` removes *all* of the cached palettes.
 - `list` lists all of the cached palettes and counts them for you.
 - `rename` renames a cached palette.
+As mentioned in [[Palette Generation]], you can cache palettes with the `--cache` option for the `gen` command instead of using `cache set`. A benefit of using `cache set` is that you can generate the palette and preview it first before deciding to cache it.
