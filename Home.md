@@ -4,9 +4,10 @@ The `README` file gives you a general overview of PaletteSnap and its capabiliti
 
 ### Basics
 - [[Palette Generation]]
-- [[Caching]]
 - [[Previewing]]
+- [[Caching]]
 - [[Templating]]
+- [[Color Roles]]
 
 ### Other
 - [[How To Create Good Palettes]]
