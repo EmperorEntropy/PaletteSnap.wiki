@@ -33,7 +33,7 @@ Once you set up the information about the template, you place your template in t
 {{image}}
 {{mode}}
 {{fg}}
-{{bg0}}
+{{bg}}
 {{bg1}}
 {{bg2}}
 {{bg3}}
