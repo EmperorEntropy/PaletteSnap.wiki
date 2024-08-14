@@ -8,4 +8,5 @@ As of right now, here are all the terminals that image previewing is supported:
 - WezTerm
 - Kitty
 - iTerm2
+
 If you know of a terminal that supports image previewing but is not on the list, feel free to suggest it.
