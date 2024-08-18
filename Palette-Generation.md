@@ -10,13 +10,14 @@ PaletteSnap's process can be summarized as the following steps:
 2. From the background color and image, pick a foreground color.
 3. Based on the accent colors defined in `palsnap.toml`, find the accent colors red, blue, etc. based on the image. It does this by picking the 10,000 most similar colors from the image to the accent color. After that, it applies KMedoids clustering to get the "best" color that matches the accent color.
 4. Perform color variety options if given.
-5. Finally, adjust the lightness of the colors in CIELab color space to ensure readability.
+5. Finally, adjust the lightness of the colors in CIELab color space to ensure readability. This is done using optimization algorithms.
 
 Based on this process, there are some options you can define to influence it:
 - `--skip` lets PaletteSnap to only generate the palette. It does not perform templating or refresh programs. Useful for [[Previewing]].
 - `--mode` defines the palette mode. It states whether the chosen background color should be `light` or `dark`. If it is not given, PaletteSnap will pick the most dominant color in the image as the background color and find the mode from it.
 - `--dominant` is used when the **`--mode` is defined**. It defines the number of colors to choose from with KMeans clustering. Then, the background color is determined by the lightest/darkest of these colors. A larger value means a darker background color or a lighter one.
 - `--sample` defines the number of similar colors to pick for step 3. It is **not** recommended to make the number too large. Otherwise, your computer may crash. This is because KMedoids clustering is computationally expensive.
+- `--iterations` or `-i` defines the maximum number of iterations for each optimization algorithm.
 - `--weight` is used for the final step when the lightnesses of the colors are adjusted. Some outputs may result in different colors having the same lightness. A higher weight increases the chances of unique lightness values for the final colors.
 - `--cache` allows you to cache the palette. See [[Caching]] for more details.
 
