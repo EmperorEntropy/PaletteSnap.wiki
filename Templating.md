@@ -60,4 +60,8 @@ Normalized rgb values are
 ```
 {{magenta.nr}} {{magenta.ng}} {{magenta.nb}}
 ```
+HSL values are
+```
+{{magenta.h}} {{magenta.s}} {{magenta.l}}
+```
 Finally, there are two more special variables. `{{image.name}}` is the image name (with extension) instead of the full image path. `{{mode | test1 | test2}}` shows `test1` if the mode is light and `test2` otherwise.
