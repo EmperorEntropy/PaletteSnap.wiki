@@ -23,50 +23,40 @@ The accent colors are good and distinct, and the palette is readable. This is an
 
 Unlike the first image, this image has much less color variety. Its lightness is not also as clear. If we run `palsnap gen`, we notice that we get the following output:
 ```
-[19:19:24] Optimizing palette colors for good contrast.                                                                                        
-[19:19:41] Current optimization method failed.                                                                                                 
-[19:19:41] Trying new optimization method.
-[19:19:41] Backup optimization failed.                                                                                                         
-[19:19:41] Manual optimization process started.                                                                                               
-[19:19:41] Palette results from manual operation will not be as good as automatic optimization.                                               
-[19:19:41] Please adjust your settings to prevent manual optimization.                                                                        
-[19:19:41] Defining the mode of your image usually prevents manual optimization.                                                              
+[17:09:34] Current optimization method failed.                                                                                                 
+[17:09:34] Trying new optimization method.                                                                                                    
+[17:09:38] Backup optimization succeed.                                                           
 ```
-When you sometimes generate a palette with PaletteSnap, you may run into *manual optimization*, which is not ideal. The palette works, but it isn't the best and might not be usable. Usually, this happens when your background `--mode` is `auto`. To fix this, we can let the background be `light`. If you get *manual optimization* with a defined mode, then you will have to tink with the option values.
+It looks like our primary optimization failed, but thankfully, our backup optimization saved us. However, the palette we get is far from ideal:
 
-With this in mind, we try `palsnap gen --mode light`:
+![](https://snipboard.io/LNizyR.jpg)
+
+The accent colors are readable, and we can distinguish between them (well most of them). Despite the fact the palette satisfies both requirements, it is not a good palette.
+
+#### Optimization Explanation
+
+Hitting *backup optimization* or *manual optimization* is a sign that our current PaletteSnap settings are not good. If we take a closer look and recall PaletteSnap's palette generation process, the main culprit behind our primary optimization method failing most of the time is the background color. For a palette to be good, its background color must be sufficiently light or sufficiently dark. In our example, our background color is a varient of gray, but this gray is not light enough or dark enough. This is why our primary optimization method fails, and we get a poor palette from the other optimization methods. To fix this, we have to define a `mode` for our palette. If we still run into a failure for our primary optimization method even we a defined mode, then we simply have to tweak other settings.
+
+This doesn't mean that all results from *backup optimization* are bad. Sometimes, the results from it are actually good. On the other hand, results from *manual optimization* are even worse than results from *backup optimization* and should not be used (unless you want to).
+
+With the above explanation in mind, we try `palsnap gen --mode light`:
 
 ![](https://snipboard.io/vNT4UF.jpg)
 
-Here, we don't get *manual optimization*, but our palette isn't very good. There is a lack of color variety. We can easily fix this by using any of the color variety flags. We try `--extra` first, but we get another *manual optimization* fail. We can either adjust `--dominant` or try another color variety flag. Since we want more variety, let's try doing `palsnap gen --mode light --mix`:
+Here, our primary optimization method worked, but our palette still isn't very good. There is a lack of color variety. We can easily fix this by using any of the color variety flags. Usually, we would try to use `--extra` first, but it doesn't look like it would be enough for our image. Let's try `--mix` and see what we get:
 
 ![](https://snipboard.io/jWosvb.jpg)
 
 Much better! Our palette consists of unique colors now. Some people may be happy. Others may be unsatisfied with the lack of orange in our orange. We can either increase the mixing amount or decrease the mixing threshold. Some experiments still lead us to the same issue. In this case, we must use another flag with our `--mix` flag: `--tweak` to get the orange in our color. Let's try it:
-```
-[19:19:24] Optimizing palette colors for good contrast.                                                                                        
-[19:19:41] Current optimization method failed.                                                                                                 
-[19:19:41] Trying new optimization method.
-[19:19:41] Backup optimization failed.                                                                                                         
-[19:19:41] Manual optimization process started.                                                                                               
-[19:19:41] Palette results from manual operation will not be as good as automatic optimization.                                               
-[19:19:41] Please adjust your settings to prevent manual optimization.                                                                        
-[19:19:41] Defining the mode of your image usually prevents manual optimization.                                                              
-```
-We get *manual optimization* again, which is not ideal. This tells us that the default values aren't the best. We can experiment with `mix` and `tweak` values, or we can recall that *manual optimization* usually happens due to a "bad" background color. 
 
-Let's increase the lightness of our background with `--dominant` and adjust the color's chroma since its hue isn't that far from the actual orange hue. We run `palsnap gen --mode light --dominant 7 --mix --tweak -cf 0.75` and get
+![](https://snipboard.io/j8Adgl.jpg)
 
-![](https://snipboard.io/UBFAp4.jpg)
+An improvement. But can we make it more orange if we want to? The answer is yes. Let's increase the chroma with `-cf 0.5`:
+
+![](https://snipboard.io/3nSoAy.jpg)
 
 Perfect! Our orange actually looks like orange! We get a palette that works.
 
-Our background image is quite bright and very close to the standard white color. If you are picky, you can keep tweaking settings and see if you get what you want. Of course, we could have used `tweak` without doing any color mixing:
-
-![](https://snipboard.io/I9RNr8.jpg)
-
-This also looks quite good.
-
 ### Conclusion
 
-I hope you find this process helpful and that it showed you how different options under PaletteSnap can yield different palettes. Hopefully, it showed you how to get rid of *manual optimization*, which can be quite annoying. Once you find a palette you like, don't forget to cache it!
+I hope you find this process helpful and that it showed you how different options under PaletteSnap can yield different palettes. Hopefully, it showed you how to get rid of *backup optimization* and *manual optimization*, which can be quite annoying. Once you find a palette you like, don't forget to cache it!
