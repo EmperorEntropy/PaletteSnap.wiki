@@ -64,4 +64,12 @@ HSL values are
 ```
 {{magenta.h}} {{magenta.s}} {{magenta.l}}
 ```
+If you want to lighten/darken a specific color by a percentage, you can do so like this:
+```
+{{blue.lighten(0.3)}}
+{{blue.darken(0.2)}}
+# there is also a specific one called modeInverse.
+# if your bg is dark, it lightens the color. else, it darkens it
+{{blue.modeInverse(0.25)}}
+```
 Finally, there are two more special variables. `{{image.name}}` is the image name (with extension) instead of the full image path. `{{mode | test1 | test2}}` shows `test1` if the mode is light and `test2` otherwise.
