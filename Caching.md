@@ -11,6 +11,7 @@ palsnap cache random
 palsnap cache clear
 palsnap cache list
 palsnap cache rename <oldName> <newName>
+palsnap cache check
 ```
 - `set` caches the *most recent generated palette* with the given name. 
 - `remove` removes the cached palettes given names. You can pass more than one name.
@@ -19,5 +20,6 @@ palsnap cache rename <oldName> <newName>
 - `clear` removes *all* of the cached palettes.
 - `list` lists all of the cached palettes and counts them for you.
 - `rename` renames a cached palette.
+- `check` checks all the palette and returns those with invalid PaletteSnap templating variables.
 
 As mentioned in [[Palette Generation]], you can cache palettes with the `--cache` option for the `gen` command instead of using `cache set`. A benefit of using `cache set` is that you can generate the palette and preview it first before deciding to cache it.
